@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-orbitdev}
+      POSTGRES_USER: ${POSTGRES_USER:-orbitdev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orbitdev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-orbitdev}
+      DATABASE_USER: ${POSTGRES_USER:-orbitdev}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-orbitdev}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-20250514}
+      ORBITDEV_ENCRYPTION_KEY: ${ORBITDEV_ENCRYPTION_KEY}
+      ORBITDEV_UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - uploads:/app/data/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:

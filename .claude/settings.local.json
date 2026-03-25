@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(rm .gitkeep)",
+      "Bash(npm create:*)",
+      "Bash(./gradlew.bat test:*)",
+      "Bash(docker compose:*)",
+      "Bash(./gradlew.bat bootRun)",
+      "Bash(docker exec:*)",
+      "Bash(./gradlew.bat compileJava)",
+      "Bash(npm run:*)",
+      "Bash(npm install:*)",
+      "Bash(npx playwright:*)",
+      "Bash(ffmpeg -version)",
+      "Bash(curl:*)",
+      "Bash(node record-demo.js)",
+      "Bash(node -e \":*)",
+      "Bash(node:*)",
+      "Bash(npx tsc:*)",
+      "Bash(winget install:*)",
+      "Bash(export 'PATH=$PATH:/c/Users/Mohammad Abid/AppData/Local/Microsoft/WinGet/Links')",
+      "Bash(where.exe ffmpeg:*)",
+      "Bash(ffmpeg -y -i \"C:/Users/Mohammad Abid/IdeaProjects/OrbitDevPlus/output/demo-2026-03-25.webm\" -c:v libx264 -preset fast -crf 22 \"C:/Users/Mohammad Abid/IdeaProjects/OrbitDevPlus/output/demo-2026-03-25.mp4\")",
+      "Bash(ffmpeg -y -i \"C:/Users/Mohammad Abid/IdeaProjects/OrbitDevPlus/output/demo-2026-03-25.webm\" -vf \"fps=10,scale=1280:-1:flags=lanczos\" \"C:/Users/Mohammad Abid/IdeaProjects/OrbitDevPlus/output/demo-2026-03-25.gif\")",
+      "Bash(export PATH=\"/c/Users/Mohammad Abid/AppData/Local/Microsoft/WinGet/Links:$PATH\")"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: orbitdev-plus
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orbitdev
+    driver-class-name: org.postgresql.Driver
+    username: orbitdev
+    password: orbitdev
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+
+orbitdev:
+  claude:
+    model: claude-sonnet-4-20250514
+  encryption:
+    key: "1f+rh82OjqJrFPaqdUJiLkNMdddk+3QPrFmB6hy/ltM="
+  pipeline:
+    max-agent-retries: 2
+    max-pipeline-loops: 2
